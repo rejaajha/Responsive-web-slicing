@@ -1,18 +1,391 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Responsive || UI Slicing</title>
-</head>
-<body>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Outfit:wght@100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Sacramento&display=swap");
+      * {
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+        font-family: "Poppins";
+      }
+      nav {
+        display: flex;
+        justify-content: space-between;
+        background-color: #002b66;
+        padding: 10px 30px;
+      }
+
+      .menu {
+        display: none;
+      }
+
+      .btn-ppdb {
+        display: none;
+      }
+
+      .logo {
+        width: 80px;
+        height: 80px;
+      }
+
+      .burger-menu {
+        width: 60px;
+        height: 60px;
+        align-self: center;
+      }
+
+      .hero-title {
+        font-size: 15px;
+        padding: 30px;
+        position: relative;
+      }
+
+      .hero-title h1 {
+        line-height: 47px;
+        color: #002b66;
+      }
+
+      .hero-title span {
+        font-size: 40px;
+        color: #002b66;
+      }
+
+      .hero-title p {
+        font-size: 20px;
+        margin-top: 10px;
+        color: #002b66;
+      }
+
+      .hero-title button {
+        padding: 15px 30px;
+        color: white;
+        background-color: #ff9d1c;
+        border: none;
+        border-radius: 12px;
+        margin-top: 10px;
+        font-size: 15px;
+        font-weight: 600;
+      }
+
+      .hero {
+        background-image:
+          linear-gradient(
+            to right,
+            rgba(255, 255, 255, 1) 0%,
+            rgba(255, 255, 255, 0.95) 30%,
+            rgba(255, 255, 255, 0.5) 60%,
+            rgba(255, 255, 255, 0) 100%
+          ),
+          url(./Aug\ 18\,\ 2026\,\ 12_42_20\ PM.png);
+        background-size: cover;
+        background-position: center;
+        height: 500px;
+        display: flex;
+        align-items: center;
+      }
+
+      .kurikulum-unggulan {
+        padding: 30px;
+      }
+
+      .card {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+        box-shadow: 0 0 10px 5px rgba(0, 0, 0, 0.118);
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 20px;
+      }
+
+      .card-icon {
+        align-items: center;
+      }
+
+      .card-icon img {
+        width: 100px;
+        height: 100px;
+        align-self: center;
+      }
+
+      .card-title {
+        color: #002b66;
+      }
+
+      .card-title a {
+        color: #ff9d1c;
+        margin-top: 1000px;
+      }
+
+      footer {
+        background-color: #002b66;
+        color: white;
+        padding: 30px;
+      }
+
+      .alamat {
+        display: flex;
+        gap: 20px;
+        align-items: center;
+        margin-bottom: 20px;
+      }
+
+      .icon-alamat img {
+        width: 40px;
+      }
+
+      .alamat-title h1 {
+        font-size: 25px;
+      }
+
+      .alamat-title p {
+        font-size: 15px;
+      }
+
+      .contact {
+        display: flex;
+        gap: 20px;
+        align-items: center;
+        margin-bottom: 20px;
+      }
+
+      .icon-contact img {
+        width: 40px;
+      }
+
+      .contact-title h1 {
+        font-size: 25px;
+      }
+
+      .contact-title p {
+        font-size: 15px;
+      }
+
+      .medsos {
+        display: flex;
+        gap: 20px;
+        align-items: center;
+      }
+
+      .icon-share img {
+        width: 40px;
+      }
+
+      .medsos-title h1 {
+        font-size: 25px;
+      }
+
+      .medsos-icon img{
+        width: 35px;
+        margin-left: 10px;
+      }
+
+      
+      @media screen and (min-width: 1000px) {
+        .burger-menu {
+          display: none;
+        }
+
+        .menu {
+          display: flex;
+          list-style: none;
+          align-items: center;
+          gap: 30px;
+        }
+
+        .menu a {
+          color: white;
+          text-decoration: none;
+        }
+
+        .menu a:hover {
+          color: rgb(128, 128, 128);
+        }
+
+        .btn-ppdb {
+          display: block;
+          padding: 10px 10px;
+          align-items: center;
+          color: white;
+          background-color: #ff9d1c;
+          border: none;
+          border-radius: 8px;
+          font-weight: 500;
+        }
+
+        .hero {
+          display: flex;
+          align-items: center;
+        }
+
+        .hero-title h1{
+          font-size: 50px;
+          line-height: 60px;
+        }
+
+        .hero-title span {
+          font-size: 60px;
+        }
+
+        button {
+          cursor: pointer;
+          transition: 0.2ms;
+        }
+
+        button:hover {
+          background-color: #f8981c;
+        }
+
+        .kurikulum-unggulan {
+          display: flex;
+          gap: 30px;
+          padding: 100px 30px;
+        }
+
+        .card {
+          flex-direction: column;
+          text-align: center;
+          padding: 50px 70px;
+        }
+
+        footer {
+          display: flex;
+          justify-content: space-between;
+          padding: 50px 60px;
+        }
+      }
+    </style>
+  </head>
+  <body>
     <nav>
-        <ul>
-            <li></li>
-            <li></li>
-            <li></li>
-            <li></li>
-        </ul>
+      <img
+        src="./Blue and Yellow Modern Education Logo (1).png"
+        alt="Logo"
+        class="logo"
+      />
+      <ul class="menu">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Profil</a></li>
+        <li><a href="#">Program Akademik</a></li>
+        <li><a href="#">Fasilitas</a></li>
+        <li><a href="#">Galeri</a></li>
+      </ul>
+      <button class="btn-ppdb">PPDB</button>
+      <img
+        src="./menu-svgrepo-com (2).svg"
+        alt="burger-menu"
+        class="burger-menu"
+      />
     </nav>
-</body>
+
+    <section class="hero">
+      <div class="hero-title">
+        <h1>
+          Selamat Datang di <br />
+          <span>SMK Bina Karya</span>
+        </h1>
+        <p>
+          Mewujudkan generasi cerdas, berkarakter,<br />
+          dan siap menghadapi masa depan.
+        </p>
+        <button>Daftar Sekarang</button>
+      </div>
+    </section>
+
+    <section class="kurikulum-unggulan">
+      <!-- card kurikulum unggulan (1) -->
+      <div class="card">
+        <div class="card-icon">
+          <img src="Icon topi.png" alt="" />
+        </div>
+        <div class="card-title">
+          <h1>Akademik</h1>
+          <p>
+            Kurikulum berkualitas dengan metode pembelajaran inovatif untuk
+            prestasi terbaik.
+          </p>
+          <a href="#">Selengkapnya </a>
+        </div>
+      </div>
+      <!-- card kurikulum unggulan (1) -->
+
+      <!-- card kurikulum unggulan (2) -->
+      <div class="card">
+        <div class="card-icon">
+          <img src="icon bola.png" alt="" />
+        </div>
+        <div class="card-title">
+          <h1>Olahraga</h1>
+          <p>
+            Mengembangkan potensi siswa melalui berbagai kegiatan olahraga dan
+            kompetisi.
+          </p>
+          <a href="#">Selengkapnya </a>
+        </div>
+      </div>
+      <!-- card kurikulum unggulan (2) -->
+
+      <!-- card kurikulum unggulan (3) -->
+      <div class="card">
+        <div class="card-icon">
+          <img src="icon palet.png" alt="" />
+        </div>
+        <div class="card-title">
+          <h1>Keterampilan</h1>
+          <p>
+            Mendukung kreativitas dan bakat siswa di bidang seni dan budaya
+            secara profesional
+          </p>
+          <a href="#">Selengkapnya </a>
+        </div>
+      </div>
+      <!-- card kurikulum unggulan (3) -->
+    </section>
+
+    <footer>
+      <div class="alamat">
+        <div class="icon-alamat">
+          <img src="placeholder.png" alt="" />
+        </div>
+        <div class="alamat-title">
+          <h1>Alamat Sekolah</h1>
+          <p>
+            Jl. Pendidikan No. 123 Kota Kotaan, <br />Kec. Rawagede Prov. Jawa
+            Utara 12345
+          </p>
+        </div>
+      </div>
+
+      <div class="contact">
+        <div class="icon-contact">
+          <img src="message.png" alt="" />
+        </div>
+        <div class="contact-title">
+          <h1>Hubungi Kami</h1>
+          <p>(021) 1234 5678 | info@smkbinakarya.sch.id</p>
+        </div>
+      </div>
+
+      <div class="medsos">
+        <div class="icon-share">
+          <img src="share (1).png" alt="" />
+        </div>
+        <div class="medsos-title">
+          <h1>Tautan Media Sosial</h1>
+          <div class="medsos-icon">
+            <img src="instagram.png" alt="" />
+            <img src="facebook.png" alt="">
+            <img src="social-media.png" alt="">
+            <img src="youtube.png" alt="">
+          </div>
+        </div>
+      </div>
+
+    </footer>
+  </body>
 </html>
